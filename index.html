@@ -751,6 +751,18 @@ button.row:hover{background:#fafbfc;border-color:#d8dce3}
 .filter-chip-text{display:flex;flex-direction:column;line-height:1.25;text-align:left;min-width:0}
 .filter-chip-text b{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--mut)}
 .filter-chip-text span{font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exec-bar{flex-wrap:nowrap;gap:6px}
+.exec-bar .filter-chip{flex:1 1 auto;min-width:0;justify-content:center;gap:6px;padding:5px 9px;min-height:40px}
+.exec-bar .filter-chip svg{width:12px;height:12px}
+.exec-bar .filter-chip-text{min-width:0;text-align:left}
+.exec-bar .filter-chip-text b{font-size:8.5px}
+.exec-bar .filter-chip-text span{font-size:11px;white-space:nowrap}
+.exec-bar .star-chip{flex:0 0 auto}
+.exec-bar .hora-chip{flex:0 0 118px}
+.hora-chip select{width:100%}
+.exec-bar .star-chip .star-ic{font-size:13px}
+.exec-bar .star-chip .filter-chip-text .num{font-size:12px}
+.hora-chip select{display:block;border:0;background:transparent;font:inherit;font-size:11px;font-weight:700;color:var(--ink);padding:0;margin:0;max-width:100%}
 .mop-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.mop-summary div{border:1.5px solid var(--line);border-radius:11px;padding:11px;background:#fafbfc}.mop-summary b{display:block;font-size:18px;color:var(--ink)}.mop-summary span{font-size:9.5px;color:var(--mut)}
 .mop-action{border-left:3px solid var(--red);padding:10px 0 10px 13px;margin-top:9px}.mop-action:first-child{margin-top:0}.mop-action .cat{font-size:11px;font-weight:800;color:var(--mut)}.mop-action .do{font-size:13px;font-weight:800;color:var(--ink);line-height:1.45;margin-top:3px}.mop-action .source{font-size:9.5px;color:var(--mut);margin-top:4px;text-transform:uppercase;letter-spacing:.45px}
 .familia360>.body{padding-top:12px}
@@ -7550,28 +7562,6 @@ const EX_PARCIAIS = [
   {hora:'18:00', minimo:total=>total}
 ];
 let exParcialHora = '';
-function exSetoresDaParcial(rows, parcial, data){
-  const setores = new Map();
-  const limite = data+'T'+parcial.hora;
-  for(const r of rows){
-    const setor = norm(r[RX.PMT]), loja = String(r[RX.ID]||'').trim().slice(0,15);
-    if(!setor || !loja || /^PHC/i.test(setor) || !(r[RX.OBJ]>0)) continue;
-    if(!setores.has(setor)) setores.set(setor,{linha:r,lojas:new Map()});
-    const lojas = setores.get(setor).lojas;
-    const fim = r[RX.CONCLUSAO];
-    const resultado = r[RX.REAL]>0 ? (fim ? (fim<=limite ? 2 : 0) : 1) : 0;
-    lojas.set(loja,Math.max(lojas.get(loja)||0,resultado));
-  }
-  return [...setores.values()].map(({linha,lojas})=>{
-    const total = lojas.size, minimo = parcial.minimo(total);
-    const resultados = [...lojas.values()];
-    const feitas = resultados.filter(v=>v===2).length;
-    const semHora = resultados.filter(v=>v===1).length;
-    const falta = Math.max(0,minimo-feitas);
-    return {linha,total,minimo,feitas,semHora,falta,
-      status:falta===0 ? 'ok' : semHora>=falta ? 'validar' : 'crit'};
-  }).sort((a,b)=>b.falta-a.falta||COLLATOR_PT.compare(a.linha[RX.PMT],b.linha[RX.PMT]));
-}
 function exEquipeDaParcial(rows){
   const conta = exContaDiariaAtual();
   if(conta.perfil==='Operação') return rows;
@@ -7587,30 +7577,75 @@ function exEquipeDaParcial(rows){
   return rows.filter(r=>norm(r[RX.EXEC_SETOR])===norm(conta.setor) ||
     (!r[RX.EXEC_SETOR] && nomes.has(norm(r[RX.EXEC]))));
 }
-function renderParciaisVisitas(rows){
-  if(!ACESSO || !PERM.verOperacao() || ex.familia!=='visitas' || ex.periodo!=='diario') return '';
+/* Filtro de horário: o que já deveria ter sido visitado até o corte e segue sem visita */
+function exCortes(){
   const dia = RETAILX.data_diario||'';
-  const carga = (RETAILX.atualizado.diario||'').match(/^(\d{2}\/\d{2}\/\d{4})\D+(\d{2}:\d{2})/);
-  const disponiveis = EX_PARCIAIS.filter(p=>carga && carga[1]===dia && p.hora<=carga[2]);
-  const parcial = disponiveis.find(p=>p.hora===exParcialHora) || disponiveis.at(-1);
-  const setores = parcial ? exSetoresDaParcial(exEquipeDaParcial(rows),parcial,exLimiteHoje()) : [];
-  const pendentes = setores.filter(s=>s.status==='crit');
-  const demais = setores.filter(s=>s.status!=='crit');
-  const linha = ({linha:r,total,minimo,feitas,semHora,status})=>`<div class="execution-row">
-    <div><div class="name">${esc(r[RX.PMT])}</div>
-    <div class="meta">${esc(r[RX.COORD]||r[RX.COORD_SETOR]||'')} · ${feitas} de ${minimo} no corte · ${total} no dia${semHora?' · '+semHora+' sem hora de conclusão':''}</div></div>
-    <div class="right"><span class="pill ${status==='validar'?'':status}">${status==='ok'?'No ritmo':status==='validar'?'Validar horário':feitas?'Abaixo do mínimo':'Sem visita'}</span></div>
-  </div>`;
-  return `<section class="card" aria-label="Cobrança por parcial">
-    <div class="sec-head"><div><h2>Cobrança por parcial</h2>${dia?`<p class="hier-quem">${esc(dia)} · Visitas concluídas até o corte</p>`:''}</div></div>
-    <div class="seg" role="group" aria-label="Horário da parcial">${EX_PARCIAIS.map(p=>`<button type="button" data-act="visita-parcial" data-hora="${p.hora}" aria-pressed="${p===parcial}" ${disponiveis.includes(p)?'':'disabled'}>${p.hora}</button>`).join('')}</div>
-    ${!parcial ? '<p class="hier-quem">Aguardando uma extração do dia que cubra o primeiro corte.</p>' :
-      !setores.length ? '<p class="hier-quem">Sem visitas previstas para os setores deste acesso.</p>' :
-      `<p class="hier-quem">${pendentes.length} de ${setores.length} setores abaixo do mínimo</p>
-      <div class="hier-lista">${pendentes.map(linha).join('')}</div>
-      ${demais.length?`<details class="hier-node"><summary>Demais setores (${demais.length})</summary><div class="hier-lista">${demais.map(linha).join('')}</div></details>`:''}`}
-  </section>`;
+  const carga = ((RETAILX.atualizado&&RETAILX.atualizado.diario)||'').match(/^(\d{2}\/\d{2}\/\d{4})\D+(\d{2}:\d{2})/);
+  return EX_PARCIAIS.map(p=>Object.assign({},p,{ok:!!(carga && carga[1]===dia && p.hora<=carga[2])}));
 }
+function exCorteAtivo(){
+  if(!exParcialHora || ex.familia!=='visitas' || ex.periodo!=='diario' || exmHabilitado()) return null;
+  return exCortes().find(p=>p.ok && p.hora===exParcialHora) || null;
+}
+function exOrdemRoteiro(){
+  const p = exLimiteHoje().split('-').map(Number);
+  const idx = (new Date(p[0],p[1]-1,p[2]).getDay()+6)%7;
+  const mapa = new Map();
+  for(const v of ((typeof ROTEIRO_SEMANAL!=='undefined' && ROTEIRO_SEMANAL && ROTEIRO_SEMANAL.visitas)||[])){
+    if(v.diaIdx!==idx) continue;
+    const chave = norm(v.setor)+'|'+String(v.idLoja||'').trim().slice(0,15), n = Number(v.ordemSort);
+    if(Number.isFinite(n) && (!mapa.has(chave) || n<mapa.get(chave))) mapa.set(chave,n);
+  }
+  return mapa;
+}
+function exAtrasos(rows, corte){
+  const setores = new Map();
+  for(const r of rows){
+    const setor = norm(r[RX.PMT]), id = String(r[RX.ID]||'').trim().slice(0,15);
+    if(!setor || !id || /^PHC/i.test(setor) || !(r[RX.OBJ]>0)) continue;
+    if(!setores.has(setor)) setores.set(setor,{chave:setor,linha:r,lojas:new Map()});
+    const lojas = setores.get(setor).lojas;
+    const loja = lojas.get(id) || {id,nome:String(r[RX.LOJA]||'não informado').trim(),fez:false};
+    loja.fez = loja.fez || r[RX.REAL]>0;
+    lojas.set(id,loja);
+  }
+  const ordem = exOrdemRoteiro(), pos = (s,l)=>{const n=ordem.get(s+'|'+l.id); return n==null?999:n;};
+  return [...setores.values()].map(({chave,linha,lojas})=>{
+    const todas = [...lojas.values()], total = todas.length, minimo = corte.minimo(total);
+    const feitas = todas.filter(l=>l.fez).length;
+    const pendentes = todas.filter(l=>!l.fez)
+      .sort((a,b)=>pos(chave,a)-pos(chave,b)||COLLATOR_PT.compare(a.nome,b.nome))
+      .map(l=>Object.assign({},l,{ordem:ordem.get(chave+'|'+l.id)}));
+    return {linha,total,minimo,feitas,falta:Math.max(0,minimo-feitas),pendentes};
+  }).filter(s=>s.falta>0)
+    .sort((a,b)=>b.falta-a.falta||COLLATOR_PT.compare(a.linha[RX.PMT],b.linha[RX.PMT]));
+}
+/* só filtra as linhas; quem desenha a tela continua sendo o fluxo de sempre */
+function exFiltrarHorario(rows){
+  const corte = exCorteAtivo();
+  if(!corte) return rows;
+  const atrasadas = new Set();
+  exAtrasos(exEquipeDaParcial(rows), corte).forEach(s=>s.pendentes.forEach(l=>atrasadas.add(norm(s.linha[RX.PMT])+'|'+l.id)));
+  return rows.filter(r=>r[RX.OBJ]>0 && atrasadas.has(norm(r[RX.PMT])+'|'+String(r[RX.ID]||'').trim().slice(0,15)));
+}
+/* o topo não muda com o filtro: acha o mesmo nível na árvore completa */
+function exEscopoCheio(base, nav){
+  let lista = nav.trilha.length ? exArvore(base,0) : null, no = null;
+  for(const t of nav.trilha){ no = (lista||[]).find(x=>x.chave===t.chave); if(!no) break; lista = no.filhos; }
+  return no ? no.rows : base;
+}
+function seletorHorario(){
+  if(!PERM.verOperacao() || ex.familia!=='visitas' || ex.periodo!=='diario' || exmHabilitado()) return '';
+  const cortes = exCortes(), ativo = exCorteAtivo();
+  return `<label class="filter-chip hora-chip"><span class="filter-chip-text"><b>Horário</b><select id="exHorario" aria-label="Visitas que já deveriam ter sido feitas até">
+    <option value="">Todas</option>${cortes.map(p=>`<option value="${p.hora}"${ativo&&ativo.hora===p.hora?' selected':''}${p.ok?'':' disabled'}>Até ${p.hora}${p.ok?'':' (sem carga)'}</option>`).join('')}
+  </select></span></label>`;
+}
+document.addEventListener('change',function(ev){
+  if(!ev.target || ev.target.id!=='exHorario') return;
+  exParcialHora = ev.target.value;
+  renderOperacao();
+});
 function exLojasDoDiario(rows){
   const mapa=new Map();
   rows.forEach(r=>{
@@ -8027,8 +8062,8 @@ function renderOperacaoPadrao(){
   const visitas = ex.familia==='visitas';
   const listaDias = exMensal() && !ex.dia;
   const base = exMensal() && ex.dia ? exMensalAteHoje(ex.dia) : rows;
-  const nav = listaDias ? null : exNavegar(base);
-  const escopo = nav && nav.no ? nav.no.rows : base;
+  const nav = listaDias ? null : exNavegar(exFiltrarHorario(base));
+  const escopo = !nav ? base : exCorteAtivo() ? exEscopoCheio(base,nav) : nav.no ? nav.no.rows : base;
   const som = exSomas(escopo);
   const feitoNoPlano = visitas ? som.plano : som.real;
   const p = som.obj ? Math.min(100, feitoNoPlano/som.obj*100) : null;
@@ -8061,7 +8096,6 @@ function renderOperacaoPadrao(){
       </div>
     </div>
     ${seletorOperacao()}
-    ${renderParciaisVisitas(rows)}
     <div class="card">${listaDias ? renderDiasMes() : renderFluxoHierarquia(nav)}</div>`;
 }
 /* Resumo da seleção atual num botão só — o padrão (visitas · dia · por loja)
@@ -8076,9 +8110,9 @@ function seletorOperacao(){
     <span class="star-ic" aria-hidden="true">★</span><span class="filter-chip-text"><b>Loja STAR</b><span class="num">${fmt0(nStar)}</span></span></button>` : '';
   return `<div class="exec-bar"><button type="button" class="filter-chip" data-act="abrir-filtro-operacao">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M7 12h10M10 19h4"/></svg>
-    <span class="filter-chip-text"><b>Filtro</b><span>${esc(resumo)}</span></span>
+    <span class="filter-chip-text"><b>Filtro</b><span title="${esc(resumo)}">${esc(perLbl||famLbl)}</span></span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-  </button>${botStar}</div>`;
+  </button>${botStar}${seletorHorario()}</div>`;
 }
 function corpoFiltroOperacao(){
   return `<div class="seg" role="group" aria-label="Família">
@@ -8670,11 +8704,6 @@ document.addEventListener('click', ev => {
       case 'fech-mes': abrirAnaliseFechamento(Number(el.dataset.idx)); return;
       case 'ir-operacao': irPara('operacao'); return;
       case 'abrir-filtro-operacao': abrirFiltroOperacao(); return;
-      case 'visita-parcial':
-        exParcialHora = el.dataset.hora;
-        renderOperacao();
-        $('operCorpo').querySelector('[data-act="visita-parcial"][aria-pressed="true"]')?.focus({preventScroll:true});
-        return;
       case 'conta-diaria': abrirContasDiarias(); return;
       case 'conta-diaria-selecionar': exTrocarContaDiaria(el.dataset.conta); return;
       case 'ir-star':
