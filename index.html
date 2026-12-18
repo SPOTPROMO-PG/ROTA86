@@ -7647,14 +7647,38 @@ document.addEventListener('change',function(ev){
   exParcialHora = ev.target.value;
   renderOperacao();
 });
+function exSetoresDasVisitasExtras(){
+  const chaveVisita=(id,hora)=>`${String(id||'').trim().slice(0,15)}|${hora}`;
+  const setoresPorVisita=new Map();
+  for(const [data,id,hora,,visitante] of RETAILX.mensal_eventos||[]){
+    if(data!==RETAILX.mensal_data_fim) continue;
+    const setor=String(visitante||'').trim().toUpperCase()
+      .match(/^([A-Z][A-Z0-9-]*\d[A-Z0-9-]*)(?:\s+\1)*$/)?.[1]||'';
+    const chave=chaveVisita(id,hora);
+    if(!setoresPorVisita.has(chave)) setoresPorVisita.set(chave,[]);
+    setoresPorVisita.get(chave).push(setor.startsWith('PHC')?'':setor);
+  }
+  // Uma visita do roteiro pode ter começado no mesmo minuto que uma extra.
+  for(const r of RETAILX.diario||[]){
+    if(r[RX.STATUS]!=='OK' || !r[RX.HORA]) continue;
+    const setores=setoresPorVisita.get(chaveVisita(r[RX.ID],r[RX.HORA]));
+    const i=setores?.indexOf(String(r[RX.PMT]||'').trim().toUpperCase())??-1;
+    if(i>=0) setores.splice(i,1);
+  }
+  return r=>{
+    const setores=setoresPorVisita.get(chaveVisita(r[RX.ID],r[RX.HORA]))||[];
+    return setores[0] && setores.every(setor=>setor===setores[0]) ? setores[0] : 'Setor não identificado';
+  };
+}
 function exLojasDoDiario(rows){
   const mapa=new Map();
+  const setorExtra=exSetoresDasVisitasExtras();
   rows.forEach(r=>{
     const id=String(r[RX.ID]||'').trim(), nome=String(r[RX.LOJA]||'não informado').trim();
     const chave=id||norm(nome), obj=Number(r[RX.OBJ])||0, real=Number(r[RX.REAL])||0;
     if(!mapa.has(chave)) mapa.set(chave,{id,nome,obj:0,real:0,extra:0,setores:[]});
     const g=mapa.get(chave); g.obj+=obj; g.real+=Math.min(real,obj); g.extra+=Math.max(0,real-obj);
-    const setor=String(r[RX.PMT]||'').trim();
+    const setor=r[RX.STATUS]==='FORA_DO_PLANO' ? setorExtra(r) : String(r[RX.PMT]||'').trim();
     if(setor) g.setores.push({setor,fez:obj>0?real>=obj:real>0});
   });
   return [...mapa.values()].map(g=>Object.assign(g,{
