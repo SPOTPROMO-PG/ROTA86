@@ -1,0 +1,280 @@
+{
+ "ciclo": "julho a dezembro de 2026",
+ "kbd": [
+  {
+   "chave": "70% de Suave em Always",
+   "foto": "always-70-suave",
+   "marca": "Always",
+   "meta": "70% de Suave",
+   "faca": "Garanta pelo menos 70% do espaço de Always com versões Suave. Monte em bloco, com as versões bem identificadas.",
+   "medir": "Meça em centímetros: espaço de Always Suave dividido pelo espaço total de Always.",
+   "conta": "Ultra Suave, Suave, Cobertura Suave e Suave Noturno",
+   "nao": "Protetor diário, versões Secas e medir por frentes",
+   "canais": "Todos os canais"
+  },
+  {
+   "chave": "Bandejas de Tampax",
+   "foto": "tampax-bandeja-ponto-natural",
+   "marca": "Tampax",
+   "meta": "Bandeja no ponto natural",
+   "faca": "Coloque a bandeja de Tampax no lugar fixo dos absorventes internos.",
+   "medir": "Veja se a bandeja está na categoria certa e com produto.",
+   "conta": "Bandeja abastecida no ponto natural",
+   "nao": "Produto solto, bandeja vazia ou fora do ponto natural",
+   "canais": "Só DPP"
+  },
+  {
+   "chave": "20% de Pantene Bond Repair",
+   "foto": "pantene-bond-repair-20",
+   "marca": "Pantene",
+   "meta": "20% de Bond Repair",
+   "faca": "Reserve espaço de destaque para Bond Repair, de preferência na metade de cima da gôndola.",
+   "medir": "Meça em centímetros: Bond Repair, com os tratamentos, dividido pelo total de Pantene, sem packs.",
+   "conta": "Toda a linha Bond Repair, inclusive máscara, leave-in e spray",
+   "nao": "Packs, outras coleções e medir por frentes",
+   "canais": "Todos os canais"
+  },
+  {
+   "chave": "8 frentes de óleo, sérum e leave-in",
+   "foto": "pantene-finalizadores-8-frentes",
+   "marca": "Pantene",
+   "meta": "8 frentes",
+   "faca": "Garanta pelo menos 8 frentes de finalizadores na gôndola de Pantene.",
+   "medir": "Some as frentes de óleo, sérum e leave-in. Conte frentes, não centímetros.",
+   "conta": "Óleo, sérum e leave-in visíveis na gôndola",
+   "nao": "Outra marca, ponto extra ou produto sem frente visível",
+   "canais": "Só DPP. Nos outros, são 6 frentes"
+  },
+  {
+   "chave": "6 frentes de óleo, sérum e leave-in",
+   "foto": "pantene-finalizadores-6-frentes",
+   "marca": "Pantene",
+   "meta": "6 frentes",
+   "faca": "Garanta pelo menos 6 frentes de finalizadores na gôndola, com os três tipos visíveis.",
+   "medir": "Some as frentes de óleo, sérum e leave-in. Conte frentes, não centímetros.",
+   "conta": "Óleo, sérum e leave-in visíveis na gôndola",
+   "nao": "Outra marca ou produto fora da gôndola",
+   "canais": "C&C, NMR, GMR, CLUB, LASA, HFS e PERF"
+  },
+  {
+   "chave": "2 pontos de contato de finalizadores",
+   "foto": "pantene-finalizadores-2-pontos",
+   "marca": "Pantene",
+   "meta": "2 pontos de contato",
+   "faca": "Coloque finalizadores Pantene em pelo menos 2 lugares fora da gôndola: checkout, balcão, clipstrip, ilha, ponta ou display.",
+   "medir": "Conte os lugares diferentes. Checkout vale no máximo 1 ponto, mesmo com vários caixas.",
+   "conta": "Óleo, sérum e leave-in em pontos adicionais",
+   "nao": "Ponto natural e dois checkouts como dois pontos",
+   "canais": "C&C, NMR, GMR, DPP, LASA e PERF"
+  },
+  {
+   "chave": "Pants na gôndola",
+   "foto": "pampers-pants-sp",
+   "marca": "Pampers",
+   "meta": "Meta por canal",
+   "faca": "Dê a Pants o espaço pedido para o canal da loja. Este KBD é de São Paulo.",
+   "medir": "Meça em centímetros: espaço de Pants dividido pelo total de Pampers.",
+   "conta": "Ajuste Total, Super Pants, PC Pants e Splashers",
+   "nao": "Fralda que não é Pants",
+   "canais": "São Paulo. A meta muda por canal: veja no MOP"
+  },
+  {
+   "chave": "Pants e Premium na gôndola",
+   "foto": "pampers-pants-premium-sul",
+   "marca": "Pampers",
+   "meta": "Meta por canal",
+   "faca": "No Sul, some Pants e Premium para chegar à meta de espaço.",
+   "medir": "Meça em centímetros: Pants mais Premium, dividido pelo total de Pampers.",
+   "conta": "Ajuste Total, Super Pants, PC Pants, Splashers e Premium",
+   "nao": "Outras fraldas Pampers",
+   "canais": "Sul. C&C 20%, NMR, GMR e LASA 30%, DPP 25%"
+  },
+  {
+   "chave": "Ponto extra Pampers XG, XXG e XXXG",
+   "foto": "pampers-ponto-extra-tamanhos-grandes",
+   "marca": "Pampers",
+   "meta": "Metade em tamanho grande",
+   "faca": "Monte um ponto extra de Pampers com pelo menos 50% de XG, XXG ou XXXG.",
+   "medir": "Veja a composição do ponto. Não precisa ter os três tamanhos: um já vale.",
+   "conta": "Pampers XG, XXG ou XXXG. Pode ter concorrente no mesmo ponto",
+   "nao": "Ponto sem tamanho grande",
+   "canais": "C&C, NMR, GMR, CLUB e LASA"
+  },
+  {
+   "chave": "Vale Night na gôndola",
+   "foto": "pampers-vale-night-gondola",
+   "marca": "Pampers",
+   "meta": "Faixa e mamadeira",
+   "faca": "Coloque na gôndola de Pampers a faixa de Vale Night e o material com o ícone da mamadeira.",
+   "medir": "Veja se tem as duas coisas: a faixa e o ícone. A faixa sozinha não basta.",
+   "conta": "Faixa, fita, precificador, wobbler ou cartaz de Vale Night",
+   "nao": "Material sem o ícone ou fora da gôndola",
+   "canais": "Todos, menos DPP"
+  },
+  {
+   "chave": "Vale Night no ponto extra",
+   "foto": "pampers-vale-night-ponto-extra",
+   "marca": "Pampers",
+   "meta": "Ponto extra com mamadeira",
+   "faca": "Monte um ponto extra de Pampers com a comunicação de Vale Night e o ícone da mamadeira.",
+   "medir": "Veja se o ponto tem a comunicação e o ícone juntos.",
+   "conta": "Cubo, precificador, wobbler, cartaz ou topo de ilha de Vale Night",
+   "nao": "Ponto sem comunicação ou sem o ícone",
+   "canais": "Só DPP"
+  },
+  {
+   "chave": "Ponto extra de Downy com Brisas",
+   "foto": "downy-ponto-extra-brisas-verao",
+   "marca": "Downy",
+   "meta": "3 versões juntas",
+   "faca": "Monte um ponto extra com Brisa de Verão, Brisa Intenso e mais Brisa Suave ou Flor de Baunilha.",
+   "medir": "Veja se as versões estão no mesmo ponto extra.",
+   "conta": "Brisa de Verão e Brisa Intenso, as duas obrigatórias, mais a terceira",
+   "nao": "Ponto natural, ou faltar uma das duas obrigatórias",
+   "canais": "C&C, NMR, GMR, CLUB, LASA e HFS"
+  },
+  {
+   "chave": "50% de bloco azul de Downy",
+   "foto": "downy-bloco-azul-50",
+   "marca": "Downy",
+   "meta": "50% de bloco azul",
+   "faca": "Dê metade da gôndola de Downy para o bloco azul, com as versões juntas.",
+   "medir": "Meça em centímetros: bloco azul dividido pelo total de Downy.",
+   "conta": "Brisa de Verão, Brisa Intenso e Brisa Suave",
+   "nao": "Outras versões e medir por frentes",
+   "canais": "C&C, NMR, GMR, CLUB, LASA e HFS"
+  },
+  {
+   "chave": "Bloco colorido de Downy",
+   "foto": "downy-bloco-colorido-40",
+   "marca": "Downy",
+   "meta": "Bloco colorido",
+   "faca": "Junte as versões coloridas de Downy em um bloco só.",
+   "medir": "Meça em centímetros: bloco colorido dividido pelo total de Downy. A meta está no MOP da loja.",
+   "conta": "Flor de Baunilha, Lírios, Verão Tropical e Frescor",
+   "nao": "Versões do bloco azul e produto misturado",
+   "canais": "C&C, NMR, GMR, CLUB, LASA e HFS"
+  },
+  {
+   "chave": "10 frentes de Secret",
+   "foto": "secret-10-frentes-2-bandejas",
+   "marca": "Secret",
+   "meta": "10 frentes ou 2 bandejas",
+   "faca": "Monte Secret em bloco com pelo menos 10 frentes, ou use 2 bandejas nas prateleiras de cima.",
+   "medir": "Conte as frentes visíveis ou as bandejas. Uma das duas basta.",
+   "conta": "Bloco de 10 frentes, ou 2 bandejas",
+   "nao": "Só 1 bandeja com menos de 10 frentes",
+   "canais": "DPP e HFS"
+  },
+  {
+   "chave": "Bloco de 15 frentes de Secret",
+   "foto": "secret-15-frentes-3-bandejas",
+   "marca": "Secret",
+   "meta": "15 frentes ou 3 bandejas",
+   "faca": "Monte Secret em bloco com pelo menos 15 frentes, ou use 3 bandejas.",
+   "medir": "Conte as frentes visíveis ou as bandejas. Uma das duas basta.",
+   "conta": "Bloco de 15 frentes, ou 3 bandejas",
+   "nao": "Frentes espalhadas, sem bloco",
+   "canais": "C&C, NMR, GMR, CLUB, LASA e PERF"
+  },
+  {
+   "chave": "60% de cremes de branqueamento",
+   "foto": "oral-b-branqueamento-60",
+   "marca": "Oral-B",
+   "meta": "60% de branqueamento",
+   "faca": "Dê 60% do espaço de cremes Oral-B para as versões de branqueamento.",
+   "medir": "Meça em centímetros: branqueamento dividido pelo total de cremes Oral-B.",
+   "conta": "3D White Brilliant Fresh, Mineral Clean e Perfection, Extra Branco e Extra Branco Carvão",
+   "nao": "Creme que não é de branqueamento e medir por frentes",
+   "canais": "Todos os canais"
+  },
+  {
+   "chave": "2 pontos de contato de escovas",
+   "foto": "oral-b-2-pontos-escovas",
+   "marca": "Oral-B",
+   "meta": "2 pontos de contato",
+   "faca": "Coloque escovas Oral-B em pelo menos 2 lugares fora da gôndola.",
+   "medir": "Conte os lugares diferentes. Clipstrip vale.",
+   "conta": "Qualquer escova Oral-B. Foco em Indicator, 3D White e tamanhos grandes",
+   "nao": "Ponto natural e checkout",
+   "canais": "Todos os canais"
+  },
+  {
+   "chave": "Escovas com BIPE",
+   "foto": "oral-b-layout-bipe",
+   "marca": "Oral-B",
+   "meta": "Layout BIPE",
+   "faca": "Arrume a gôndola de escovas Oral-B no layout BIPE do canal.",
+   "medir": "Compare a ordem dos blocos com o desenho.",
+   "conta": "Blocos na ordem do layout",
+   "nao": "Segmentos misturados",
+   "canais": "Todos. C&C tem um layout, os outros canais têm outro"
+  },
+  {
+   "chave": "Sistemas Gillette",
+   "foto": "gillette-sistemas-ganchos",
+   "marca": "Gillette",
+   "meta": "25% em C&C, 35% nos outros",
+   "faca": "Dê espaço para sistemas na gôndola de Gillette: carga em cima, aparelho embaixo.",
+   "medir": "Conte ganchos: sistemas dividido pelo total de Gillette masculino.",
+   "conta": "Aparelhos e cargas Mach3, Fusion e ProShield",
+   "nao": "Descartáveis e medir em centímetros",
+   "canais": "Todos, menos DPP"
+  },
+  {
+   "chave": "3 pontos de contato de Mach3 e Presto3",
+   "foto": "gillette-3-pontos-mach3-presto3",
+   "marca": "Gillette",
+   "meta": "3 pontos de contato",
+   "faca": "Coloque Mach3 e Presto3 Sensitive, em tamanho grande, em pelo menos 3 lugares.",
+   "medir": "Conte os lugares fora da gôndola de lâminas e fora do checkout.",
+   "conta": "Mach3 e Presto3 Sensitive, de preferência com 4 unidades ou mais",
+   "nao": "Ponto natural e checkout",
+   "canais": "C&C, NMR, GMR, LASA, HFS e PERF"
+  },
+  {
+   "chave": "2 pontos de contato de Mach3 e Presto3",
+   "foto": "gillette-2-pontos-mach3-presto3",
+   "marca": "Gillette",
+   "meta": "2 pontos de contato",
+   "faca": "Coloque Mach3 e Presto3 Sensitive, em tamanho grande, em pelo menos 2 lugares.",
+   "medir": "Conte os lugares fora da gôndola de lâminas e fora do checkout.",
+   "conta": "Mach3 e Presto3 Sensitive, de preferência com 4 unidades ou mais",
+   "nao": "Ponto natural e checkout",
+   "canais": "Só DPP"
+  },
+  {
+   "chave": "2 ganchos de carga Mach3 c/8",
+   "foto": "gillette-carga-mach3-c8-2-ganchos",
+   "marca": "Gillette",
+   "meta": "2 ganchos",
+   "faca": "Coloque a carga Mach3 com 8 unidades em pelo menos 2 ganchos.",
+   "medir": "Conte os ganchos ocupados por essa carga.",
+   "conta": "Carga Mach3 com 8",
+   "nao": "Aparelho, ou carga com outra quantidade",
+   "canais": "Só DPP"
+  },
+  {
+   "chave": "3 pontos de contato de Venus",
+   "foto": "venus-3-pontos",
+   "marca": "Venus",
+   "meta": "3 pontos de contato",
+   "faca": "Coloque Venus em pelo menos 3 lugares, com prioridade para Pele Sensível e Suave.",
+   "medir": "Conte os lugares fora da gôndola e fora do checkout, separados e visíveis.",
+   "conta": "Qualquer ponto adicional com Venus",
+   "nao": "Ponto natural, checkout e produto escondido",
+   "canais": "Todos os canais"
+  },
+  {
+   "chave": "Venus Pele Sensível no checkout",
+   "foto": "venus-pele-sensivel-checkout",
+   "marca": "Venus",
+   "meta": "60% dos caixas com P&G",
+   "faca": "Coloque o aparelho Venus Pele Sensível nos caixas que já têm produto P&G.",
+   "medir": "Dos caixas com produto P&G, pelo menos 60% precisam ter o aparelho.",
+   "conta": "Só o aparelho Venus Pele Sensível",
+   "nao": "Carga no lugar do aparelho",
+   "canais": "Todos, menos CLUB"
+  }
+ ]
+}
