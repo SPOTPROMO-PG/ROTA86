@@ -1,1 +1,35 @@
-<!DOCTYPE html><html lang="pt-BR"><head><base href="/ROTA86/hub/"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#003EA5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hub"><title>Hub de Negócios</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"></head><body style="margin:0;background:#003EA5"><script src="flutter_bootstrap.js" async></script></body></html>
+<!DOCTYPE html><html lang="pt-BR"><head><base href="/ROTA86/hub/"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#003EA5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hub"><title>Hub de Negócios</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"></head><body><style>
+body{margin:0;min-height:100vh;background:#003EA5;font-family:Roboto,system-ui,sans-serif}
+#t{box-sizing:border-box;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;color:#fff}
+#t img{width:72px;border-radius:18px}#t h1{font-size:22px;margin:18px 0 4px}#t p{margin:0 0 22px;color:#C9D8F7;font-size:15px;text-align:center}
+#t form{width:100%;max-width:320px}#t input,#t button{box-sizing:border-box;width:100%;height:50px;border-radius:12px;border:0;font-size:16px;padding:0 14px}
+#t button{margin-top:12px;background:#fff;color:#003EA5;font-weight:700;cursor:pointer}#t button:disabled{opacity:.7}
+#t input:focus,#t button:focus-visible{outline:3px solid #F4B740}#m{min-height:22px;margin-top:14px!important;color:#FFE2A8!important}
+</style><main id="t"><img src="icones/icone-192.png" alt=""><h1>Hub de Negócios</h1><p>Dados da operação. Entre com a senha.</p>
+<form id="f"><input id="s" type="password" autocomplete="current-password" aria-label="Senha" placeholder="Senha" required autofocus><button id="b">Entrar</button><p id="m" role="alert"></p></form></main>
+<script>
+const $ = i => document.getElementById(i);
+$('f').onsubmit = async e => {
+  e.preventDefault();
+  $('b').disabled = true; $('b').textContent = 'Abrindo...'; $('m').textContent = '';
+  let erro = 'Não deu para carregar. Confira a internet e tente de novo.';
+  try {
+    const r = await fetch('dados.bin', {cache: 'no-cache'});
+    if (!r.ok) throw 0;
+    const d = new Uint8Array(await r.arrayBuffer());
+    const k = await crypto.subtle.importKey('raw', new TextEncoder().encode($('s').value), 'PBKDF2', false, ['deriveKey']);
+    const c = await crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt: d.slice(0, 16), iterations: 1000000}, k, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+    erro = 'Senha incorreta.';
+    const z = await crypto.subtle.decrypt({name: 'AES-GCM', iv: d.slice(16, 28)}, c, d.slice(28));
+    erro = 'Este navegador é antigo demais. Atualize e tente de novo.';
+    const j = await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    // o app pede o arquivo de dados como sempre; só ele recebe o que a senha abriu
+    const f = window.fetch.bind(window);
+    window.fetch = (u, o) => String(u && u.url || u).split('?')[0].endsWith('assets/assets/previa.json') ? Promise.resolve(new Response(j.slice(0), {headers: {'content-type': 'application/json'}})) : f(u, o);
+    $('s').value = ''; $('t').remove();
+    const a = document.createElement('script'); a.src = 'flutter_bootstrap.js'; document.body.append(a);
+  } catch (_) {
+    $('m').textContent = erro; $('b').disabled = false; $('b').textContent = 'Entrar'; $('s').select();
+  }
+};
+</script></body></html>
